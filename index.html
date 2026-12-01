@@ -1,3 +1,5 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.plate.photo{cursor:default !important}
+</style></head><body>
 <title>臻鼎企業標誌規範</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -495,7 +497,6 @@ body.sro { overflow: hidden; }
 .wwapp .plate { padding: 0; overflow: hidden; }
 .wwapp .plate img { width: 100%; max-width: none; display: block; }
 @media (max-width: 760px) { .wwlab { grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; } }
-.plate.photo{cursor:default !important}
 </style>
 
 <aside class="rail" id="rail" aria-label="手冊導覽">
@@ -802,7 +803,7 @@ body.sro { overflow: hidden; }
     <h2 data-en="60% · Primary colors: large background areas">60%　主色：大面積背景色</h2>
     <div class="rule" data-en="<b>Dominant colors (about 60% – 80% of the layout).</b> White and blue form the core tone, building visual stability and brand recognition."><b>主導色彩（佔比約 60% – 80%）。</b>以白色、藍色為核心基調，構築視覺的穩定感與品牌識別。</div>
     <div class="sg three" id="sg-base"></div>
-    <p class="hint" data-en="HEX and RGB are read from the latest swatch sheet (screen colors). CMYK and Pantone values have not been supplied.">HEX 與 RGB 取自最新版色票（螢幕色），尚無 CMYK 與 Pantone 數值。</p>
+    <p class="hint" data-en="HEX and RGB are read from the latest swatch sheet (screen colors). Pantone references are shown where supplied. CMYK values marked * are reference values converted from HEX (FOGRA39 coated, via ICC profile), not official swatch values; for print, follow the Pantone reference.">HEX 與 RGB 取自最新版色票（螢幕色）；已標示 Pantone 對照色。CMYK 數值標 * 者，為依 HEX 以 FOGRA39（銅版紙）色彩描述檔換算的參考值，非官方色票數值；印刷請以 Pantone 為準。</p>
   </div>
 </section>
 
@@ -3276,8 +3277,12 @@ body.sro { overflow: hidden; }
     { zh: '臻鼎紅', en: 'Zhen Ding Red', hex: '#F20A14', rgb: '242 / 10 / 20', cmyk: '0 / 93 / 79 / 0', pt: 'Pantone 185 C',
       tones: [['#DA3B43', '218 / 59 / 67', '9 / 89 / 67 / 0'], ['#91272D', '145 / 39 / 45', '45 / 96 / 88 / 13'], ['#612226', '97 / 34 / 38', '56 / 91 / 81 / 40']] },
     { zh: '科技藍', en: 'Zhen Ding Tech Blue', hex: '#00008D', rgb: '0 / 0 / 141', cmyk: '100 / 88 / 0 / 5', pt: 'Pantone 072 C',
-      tones: [['#02578F', '2 / 87 / 143', '92 / 66 / 23 / 0'], ['#172B73', '23 / 43 / 115', '—'], ['#1A2957', '26 / 41 / 87', '100 / 98 / 49 / 12']] }
+      tones: [['#02578F', '2 / 87 / 143', '92 / 66 / 23 / 0'], ['#172B73', '23 / 43 / 115', '97 / 86 / 0 / 28*'], ['#243D69', '36 / 61 / 105', '88 / 64 / 8 / 47*']] }
   ];
+  var PT = { '#EEEDE7': 'Pantone 7527 C', '#E9E9EB': 'Pantone 2330 C', '#C8C8CC': 'Pantone Cool Gray 5', '#9C8378': 'Pantone 7518 C', '#B39D82': 'Pantone 4250 C', '#243D69': 'Pantone 295 C', '#172B73': 'Pantone 280 C', '#02578F': 'Pantone 2187 C', '#91272D': 'Pantone 7620 C', '#752D31': 'Pantone 188 C' };
+  var CM = { '#172B73': '97 / 86 / 0 / 28*', '#243D69': '88 / 64 / 8 / 47*', '#B39D82': '33 / 35 / 49 / 6*', '#91272D': '45 / 96 / 88 / 13', '#752D31': '29 / 87 / 62 / 50*', '#9C8378': '38 / 44 / 46 / 15*', '#EEEDE7': '8 / 6 / 10 / 0*', '#E9E9EB': '10 / 7 / 7 / 0*', '#C8C8CC': '26 / 19 / 18 / 0*' };
+  function cmLine(h) { return CM[h] ? '<br>CMYK ' + CM[h] : ''; }
+  function ptLine(h) { return PT[h] ? '<br>' + PT[h] : ''; }
   var BASE = ['#172B73', '#243D69', '#B39D82', '#91272D', '#752D31', '#9C8378', '#EEEDE7', '#E9E9EB', '#C8C8CC'];
   var MAIN = ['#A2BBD0', '#A1C1F5', '#243D69', '#446DB0'];
   var NEUTRAL = ['#BBBBBB', '#7F7F80', '#393A3A', '#020308'];
@@ -3308,7 +3313,7 @@ body.sro { overflow: hidden; }
   function el(tag, cls, html) { var d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
   function tile(hex) {
     var b = el('button', 'tile'); b.type = 'button'; b.title = hex;
-    b.innerHTML = '<span class="blk" style="background:' + hex + '"></span><span class="tx"><b>' + hex + '</b>' + rgbOf(hex) + '</span>';
+    b.innerHTML = '<span class="blk" style="background:' + hex + '"></span><span class="tx"><b>' + hex + '</b>' + rgbOf(hex) + cmLine(hex) + ptLine(hex) + '</span>';
     b.addEventListener('click', function () { copy(hex); });
     return b;
   }
@@ -3335,7 +3340,7 @@ body.sro { overflow: hidden; }
       var tg = el('div', 'tones');
       c.tones.forEach(function (t, i) {
         var b = el('button', 'tn'); b.type = 'button'; b.title = t[0];
-        b.innerHTML = '<span class="blk" style="background:' + t[0] + '"></span><span class="tx"><b>' + t[0] + '</b>' + STR[lang].tones[i] + '<br>RGB ' + t[1] + '<br>CMYK ' + t[2] + '</span>';
+        b.innerHTML = '<span class="blk" style="background:' + t[0] + '"></span><span class="tx"><b>' + t[0] + '</b>' + STR[lang].tones[i] + '<br>RGB ' + t[1] + '<br>CMYK ' + t[2] + ptLine(t[0]) + '</span>';
         b.addEventListener('click', function () { copy(t[0]); });
         tg.appendChild(b);
       });
@@ -3590,3 +3595,5 @@ body.sro { overflow: hidden; }
   go(start);
 })();
 </script>
+
+</body></html>
